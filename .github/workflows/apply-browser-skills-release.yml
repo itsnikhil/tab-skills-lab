@@ -1,0 +1,33 @@
+name: Publish browser-hosted MCP Skills
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/apply-browser-skills-release.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.repository == 'itsnikhil/tab-skills-lab'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+      - name: Apply the checksummed browser-side release patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          printf '%s\n' '21f77f22e7804f311f40c58234c970ae4f9a0dab47109572f90173397a32aa7c  tab-skills-browser-hosted-release.zip' | sha256sum -c -
+          unzip -p tab-skills-browser-hosted-release.zip browser-hosted-release.patch > "$RUNNER_TEMP/browser-hosted-release.patch"
+          printf '%s  %s\n' '8f6111c2383baa76ec72fb5c90b5cc9b8d2a19b0164c881b769396cea9ee8124' "$RUNNER_TEMP/browser-hosted-release.patch" | sha256sum -c -
+          git apply --check --index --exclude=node_modules "$RUNNER_TEMP/browser-hosted-release.patch"
+          git apply --index --exclude=node_modules "$RUNNER_TEMP/browser-hosted-release.patch"
+          git rm tab-skills-browser-hosted-release.zip
+          git -c core.whitespace=-blank-at-eol diff --cached --check
+          test ! -e bridge.py
+          test -f src/pizza-skills.js
+          test -f docs/lab/pizza-skills.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Run the official MCP Skills Extension inside the browser'
+          git push origin HEAD:main
