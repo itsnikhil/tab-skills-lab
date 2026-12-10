@@ -19,7 +19,7 @@ try {
   await page.waitForFunction(async()=> {
     const frame=document.querySelector('#pizza');
     return (await document.modelContext.getTools({fromOrigins:[location.origin]}))
-      .some(tool=>tool.source===frame.contentWindow && tool.name==='mcp_exchange');
+      .some(tool=>(tool.source ?? tool.window)===frame.contentWindow && tool.origin===location.origin && tool.name==='mcp_exchange');
   },null,{timeout:10000});
   const input=readline.createInterface({input:process.stdin,crlfDelay:Infinity});
   for await(const line of input) {

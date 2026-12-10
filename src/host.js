@@ -12,7 +12,20 @@ const log = entry => {
 
 async function tools() {
   return (await document.modelContext.getTools({fromOrigins:[location.origin]}))
-    .filter(tool => tool.source === frame.contentWindow && tool.origin === location.origin);
+    .filter(tool => (tool.source ?? tool.window) === frame.contentWindow && tool.origin === location.origin);
+}
+
+async function waitForSkillsTransport(generation) {
+  const deadline = performance.now() + 5000;
+  while (generation === epoch) {
+    const found = (await tools()).some(tool => tool.name === 'mcp_exchange');
+    if (generation !== epoch) break;
+    if (found) return;
+    if (performance.now() >= deadline)
+      throw Error('The pizza frame did not register its WebMCP tool. Reload the lab directly in supported Chrome and retry, or watch the walkthrough.');
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  throw Error('The pizza document changed. Discover again.');
 }
 
 async function toolCall(name,args,generation) {
@@ -25,8 +38,8 @@ async function toolCall(name,args,generation) {
 
 // The host doesn't implement or translate any MCP methods. Native WebMCP
 // carries the client request and returns the browser server's response.
-async function exchange(message) {
-  const out = await toolCall('mcp_exchange',{message},epoch);
+async function exchange(message,generation=epoch) {
+  const out = await toolCall('mcp_exchange',{message},generation);
   const response = typeof out === 'string' ? JSON.parse(out) : out;
   log({method:message.method, id:message.id, returnedBy:'pizza-frame', hasResult:!!response?.result, error:response?.error?.code});
   return response;
@@ -34,10 +47,11 @@ async function exchange(message) {
 window.tabSkillsExchange = exchange;
 
 class WebMcpClientTransport {
+  constructor(generation) { this.generation = generation; }
   async start() {}
   async close() { this.onclose?.(); }
   async send(message) {
-    const response = await exchange(message);
+    const response = await exchange(message,this.generation);
     if (response) this.onmessage?.(response);
   }
 }
@@ -69,10 +83,13 @@ frame.addEventListener('load', () => {
 bind('discover',async g => {
   preview = reviewed = undefined;
   $('preview').textContent = '—';
+  $('status').textContent = 'Waiting for the pizza frame’s WebMCP tool…';
+  await waitForSkillsTransport(g);
   await client?.close();
+  if (g !== epoch) throw Error('The pizza document changed. Discover again.');
   client = new Client({name:'tab-skills-lab-ui',version:'1.0.0'},
     {versionNegotiation:{mode:{pin:'2026-07-28'}}});
-  await client.connect(new WebMcpClientTransport());
+  await client.connect(new WebMcpClientTransport(g));
   const c = new SkillsClient(client);
   if (!c.supported) throw Error('The page did not advertise the Skills Extension');
   const listing = await c.list();
