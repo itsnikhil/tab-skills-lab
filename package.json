@@ -1,0 +1,20 @@
+{
+  "name": "tab-skills-browser-first",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node test.mjs",
+    "build": "esbuild src/pizza-skills.js src/host.js --bundle --format=esm --platform=browser --minify --outdir=docs/lab",
+    "test:relay": "node test-relay.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/server": "2.5.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.65.2"
+  }
+}

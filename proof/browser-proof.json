@@ -1,0 +1,127 @@
+{
+  "browser": "160.0.8195.19",
+  "results": [
+    {
+      "menu": "market",
+      "data": {
+        "uri": "skill://house-slice/SKILL.md",
+        "frontmatter": {
+          "name": "house-slice",
+          "description": "Make the mock house slice for this browser tab."
+        },
+        "resources": [
+          {
+            "uri": "skill://house-slice/SKILL.md",
+            "digest": "sha256:fe1f8d4ad80df4e52a1665032626a52267781cc63e35321c3ee284d2ec3edaf2",
+            "size": 213
+          }
+        ]
+      },
+      "md": "---\nname: house-slice\ndescription: Make the mock house slice for this browser tab.\n---\n# House slice\nMake a mock Bianca with 3 × 🍄.\nUse set_pizza_style first, then add_topping. Do not order or share anything.\n",
+      "trace": [
+        {
+          "method": "server/discover",
+          "id": "server-discover-probe-1",
+          "returnedBy": "pizza-frame",
+          "hasResult": true
+        },
+        {
+          "method": "skills/list",
+          "id": 0,
+          "returnedBy": "pizza-frame",
+          "hasResult": true
+        },
+        {
+          "method": "skills/get",
+          "id": 1,
+          "returnedBy": "pizza-frame",
+          "hasResult": true
+        },
+        {
+          "method": "resources/read",
+          "id": 2,
+          "returnedBy": "pizza-frame",
+          "hasResult": true
+        },
+        {
+          "method": "skills/get",
+          "id": 3,
+          "returnedBy": "pizza-frame",
+          "hasResult": true
+        }
+      ],
+      "providerTools": [
+        "add_topping",
+        "manage_pizza",
+        "mcp_exchange",
+        "remove_topping",
+        "set_pizza_size",
+        "set_pizza_style",
+        "toggle_layer"
+      ],
+      "toppings": 3,
+      "hiddenSkillDenied": true
+    },
+    {
+      "menu": "garden",
+      "data": {
+        "uri": "skill://house-slice/SKILL.md",
+        "frontmatter": {
+          "name": "house-slice",
+          "description": "Make the mock house slice for this browser tab."
+        },
+        "resources": [
+          {
+            "uri": "skill://house-slice/SKILL.md",
+            "digest": "sha256:f9e15e22221f4c3c247640c0d6d87327380538b9d02209e9ab2104712db11332",
+            "size": 212
+          }
+        ]
+      },
+      "md": "---\nname: house-slice\ndescription: Make the mock house slice for this browser tab.\n---\n# House slice\nMake a mock Pesto with 4 × 🌿.\nUse set_pizza_style first, then add_topping. Do not order or share anything.\n",
+      "trace": [
+        {
+          "method": "server/discover",
+          "id": "server-discover-probe-1",
+          "returnedBy": "pizza-frame",
+          "hasResult": true
+        },
+        {
+          "method": "skills/list",
+          "id": 0,
+          "returnedBy": "pizza-frame",
+          "hasResult": true
+        },
+        {
+          "method": "skills/get",
+          "id": 1,
+          "returnedBy": "pizza-frame",
+          "hasResult": true
+        },
+        {
+          "method": "resources/read",
+          "id": 2,
+          "returnedBy": "pizza-frame",
+          "hasResult": true
+        },
+        {
+          "method": "skills/get",
+          "id": 3,
+          "returnedBy": "pizza-frame",
+          "hasResult": true
+        }
+      ],
+      "providerTools": [
+        "add_topping",
+        "manage_pizza",
+        "mcp_exchange",
+        "remove_topping",
+        "set_pizza_size",
+        "set_pizza_style",
+        "toggle_layer"
+      ],
+      "toppings": 4,
+      "hiddenSkillDenied": true
+    }
+  ]
+}

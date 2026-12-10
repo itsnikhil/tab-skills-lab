@@ -10,14 +10,14 @@ button{padding:9px 11px;margin:3px 3px 3px 0;border:1px solid #6d778f;border-rad
 pre{font:12px/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#141923;border-radius:9px;padding:10px 12px;margin:8px 0 13px}
 label{display:block;color:#c6ccdd;font-size:13px;margin-bottom:8px} [data-status]{color:#b1efbb;min-height:20px;margin-top:10px} .controls{margin-bottom:10px} @media(max-width:770px){main{grid-template-columns:1fr}h1{font-size:35px}}
 </style>
-<header><small>NATIVE WEBMCP / MOCK PIZZA ONLY</small><h1>Tab Skills Lab</h1><p>Same pizza tools. A different house recipe depending on which browser tab you ask.</p></header>
+<header><small>BROWSER-HOSTED MCP SKILLS / MOCK PIZZA ONLY</small><h1>Tab Skills Lab</h1><p>Same pizza tools. A different house recipe depending on which browser tab you ask.</p></header>
 <main>
 <section>
  <div class="controls">
   <button id="discover">1 · Discover</button><button id="read" disabled>2 · Preview skill</button>
   <button id="run" class="primary" disabled>3 · Approve &amp; build</button>
  </div>
- <label id="scope">Hosted demo · same-origin browser documents</label>
+ <label id="scope">Official Skills Extension in the pizza frame · WebMCP carries messages</label>
  <p id="status" data-status role="status">Waiting for the pizza document…</p>
  <label>Catalog (metadata only)</label><pre id="catalog">—</pre>
  <label>SKILL.md preview (untrusted site content)</label><pre id="preview">—</pre>
@@ -25,4 +25,4 @@ label{display:block;color:#c6ccdd;font-size:13px;margin-bottom:8px} [data-status
 </section>
 <iframe id="pizza" title="Local zaMaker demo" allow="tools"></iframe>
 </main>
-<script type="module" src="agent.js"></script>
+<script type="module" src="host.js"></script>

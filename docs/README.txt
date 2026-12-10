@@ -1,2 +1,2 @@
-Static hosted edition. The localhost, cross-origin demo and optional MCP stdio
-bridge remain separate in the source repository. Publish this folder only.
+GitHub Pages publishes docs/. The browser-hosted SDK and its bundled host
+are under lab/. The optional Node stdio relay is for local testing only.

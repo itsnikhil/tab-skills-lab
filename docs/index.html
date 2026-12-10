@@ -13,7 +13,9 @@
 <figure><img src="./media/same-tools-different-recipe.png" alt="Market and Garden tabs supply different pizza recipes to the same two tools"></figure></div>
 <section class="more" id="walkthrough"><h2>Watch one request</h2><p>Discover the recipe, read it, approve the actions, and build the pizza. No account, extension, or API key needed to watch.</p>
 <video controls playsinline preload="metadata" width="900" height="640" aria-label="Animated WebMCP skill walkthrough"><source src="./media/watch-the-skill-flow.mp4" type="video/mp4"><a href="./media/watch-the-skill-flow.mp4">Download the walkthrough</a></video></section>
-<section class="more"><h2>What this proves</h2><p>The native demo shows that a live tab can supply instructions for its current session. It’s a mock canvas: no orders, purchases, clipboard sharing, or model accounts. The hosted demo doesn’t run the separate local MCP bridge or claim native Claude skills support.</p></section>
+<section class="more"><h2>Where MCP Skills runs</h2>
+<p>The official MCP Skills Extension runs inside the pizza page, in one Chrome tab. WebMCP carries the messages. Reading and verifying a recipe does not change the pizza; that takes a separate approval.</p>
+<figure><img src="./media/mcp-skills-runs-in-chrome.png" width="900" height="1050" alt="The agent's MCP requests travel through WebMCP to the official MCP Skills server inside the pizza iframe."></figure></section>
 <footer><a href="https://github.com/itsnikhil/tab-skills-lab">View source on GitHub</a> · Adapted from Google Chrome Labs’ <a href="https://github.com/GoogleChromeLabs/webmcp-tools/tree/d4ae8c418ac787dd38bdcd55d5ed6a0e12c7daf5/demos/pizza-maker">WebMCP zaMaker! demo</a>. <a href="./NOTICE.txt">Attribution</a> · <a href="./LICENSE.txt">Apache-2.0 license</a>.</footer></main>
 <script>
 if (typeof document.modelContext?.getTools === 'function') document.querySelector('#availability').textContent = 'Native WebMCP detected. Try both menus and compare their recipes.';

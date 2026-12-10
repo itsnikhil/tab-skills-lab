@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "transport": "stdio → native WebMCP → browser MCP server",
+  "skill": {
+    "uri": "skill://house-slice/SKILL.md",
+    "frontmatter": {
+      "name": "house-slice",
+      "description": "Make the mock house slice for this browser tab."
+    },
+    "resources": [
+      {
+        "uri": "skill://house-slice/SKILL.md",
+        "digest": "sha256:f9e15e22221f4c3c247640c0d6d87327380538b9d02209e9ab2104712db11332",
+        "size": 212
+      }
+    ]
+  },
+  "body": "# House slice\nMake a mock Pesto with 4 × 🌿.\nUse set_pizza_style first, then add_topping. Do not order or share anything.\n"
+}

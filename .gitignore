@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 rerun-proof/
+
+node_modules/
+/browser-proof.json
+/garden-proof.png
