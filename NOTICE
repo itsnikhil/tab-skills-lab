@@ -1,0 +1,4 @@
+Tab Skills Lab adapts the WebMCP zaMaker! demo by Google LLC.
+Original source: https://github.com/GoogleChromeLabs/webmcp-tools/tree/d4ae8c418ac787dd38bdcd55d5ed6a0e12c7daf5/demos/pizza-maker
+Upstream copyright 2026 Google LLC. Upstream material is licensed under Apache License 2.0.
+Changes include a tab-local skill fixture, agent UI, local MCP bridge, tests, and hosted demo.

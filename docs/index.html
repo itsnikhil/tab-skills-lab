@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tab Skills Lab | Same tools. Different recipes.</title>
+<meta name="description" content="A small WebMCP proof of concept. Two browser tabs use the same tools but share different recipes with an agent.">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f7f5ed;color:#192b27;font:17px/1.55 system-ui} main{max-width:1080px;margin:auto;padding:24px 22px 70px} header{border-bottom:1px solid #c4d1c6;padding-bottom:14px;color:#166044;font-weight:750} .hero{display:grid;grid-template-columns:1fr 1.12fr;gap:35px;align-items:center;margin-top:36px} h1{font-size:clamp(45px,6vw,80px);letter-spacing:-.055em;line-height:.99;margin:8px 0 20px} h2{font-size:30px;line-height:1.1;margin-top:0} p{margin:0 0 16px} small{font-size:14px;color:#49615b} img,video{display:block;max-width:100%;height:auto;border-radius:16px} figure{margin:0;background:#fff;border:1px solid #d6dfd7;padding:6px;border-radius:18px} .actions{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 14px} a{color:#166044} .button{display:inline-block;text-decoration:none;padding:9px 15px;border:1px solid #166044;border-radius:9px;font-weight:650} .primary{background:#166044;color:#fff}.more{margin-top:48px;padding:23px;background:#fff;border:1px solid #d6dfd7;border-radius:18px} video{width:100%;max-width:710px} footer{border-top:1px solid #d6dfd7;margin-top:36px;padding-top:18px;color:#49615b} @media(max-width:740px){.hero{display:block}.hero figure{margin-top:25px}.more{padding:15px}}
+</style>
+<main><header>Tab Skills Lab</header>
+<div class="hero"><section><h1>Same tools.<br>Different recipes.</h1>
+<p>Ask for the house slice in two browser tabs. One gives the agent a mushroom pizza recipe. The other gives it basil. The page URL and the pizza tools stay the same.</p>
+<p>This WebMCP experiment shows how an open tab can tell an agent <strong>how to use its tools right now</strong>.</p>
+<div class="actions"><a class="button primary" href="./lab/">Try the native demo</a><a class="button" href="#walkthrough">Watch the walkthrough</a></div>
+<small id="availability">Native demo requires a browser with WebMCP enabled. The walkthrough works without setup.</small></section>
+<figure><img src="./media/same-tools-different-recipe.png" alt="Market and Garden tabs supply different pizza recipes to the same two tools"></figure></div>
+<section class="more" id="walkthrough"><h2>Watch one request</h2><p>Discover the recipe, read it, approve the actions, and build the pizza. No account, extension, or API key needed to watch.</p>
+<video controls playsinline preload="metadata" width="900" height="640" aria-label="Animated WebMCP skill walkthrough"><source src="./media/watch-the-skill-flow.mp4" type="video/mp4"><a href="./media/watch-the-skill-flow.mp4">Download the walkthrough</a></video></section>
+<section class="more"><h2>What this proves</h2><p>The native demo shows that a live tab can supply instructions for its current session. It’s a mock canvas: no orders, purchases, clipboard sharing, or model accounts. The hosted demo doesn’t run the separate local MCP bridge or claim native Claude skills support.</p></section>
+<footer><a href="https://github.com/itsnikhil/tab-skills-lab">View source on GitHub</a> · Adapted from Google Chrome Labs’ <a href="https://github.com/GoogleChromeLabs/webmcp-tools/tree/d4ae8c418ac787dd38bdcd55d5ed6a0e12c7daf5/demos/pizza-maker">WebMCP zaMaker! demo</a>. <a href="./NOTICE.txt">Attribution</a> · <a href="./LICENSE.txt">Apache-2.0 license</a>.</footer></main>
+<script>
+if (typeof document.modelContext?.getTools === 'function') document.querySelector('#availability').textContent = 'Native WebMCP detected. Try both menus and compare their recipes.';
+</script></html>
